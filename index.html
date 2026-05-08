@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.10.0/dist/tabler-icons.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="./css/admin.css" />
+  <title>ShopGun</title>
+</head>
+<body>
+  <div class="adm">
+  <header class="topbar">
+    <div style="display:flex;align-items:center">
+      <div class="logo">Shop<span>Gun</span></div>
+      <span style="color:var(--text3);font-size:14px;margin:0 6px">/</span>
+      <span style="font-size:14px;color:var(--text2)">Administrator</span>
+      <div class="badge-env">Панель керування</div>
+    </div>
+    <div class="topbar-right">
+      <i class="ti ti-bell" title="Уведомления"></i>
+      <i class="ti ti-settings" title="Настройки"></i>
+      <div class="avatar" title="Профиль">АД</div>
+    </div>
+  </header>
+
+  <nav class="sidebar">
+    <div class="nav-group">
+      <div class="nav-label">Обзор</div>
+      <div class="nav-item active" onclick="showSection('stats',this)"><i class="ti ti-chart-bar"></i> Статистика</div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Каталог</div>
+      <div class="nav-item" onclick="showSection('products',this)"><i class="ti ti-package"></i> Товари</div>
+      <div class="nav-item" onclick="showSection('products',this)"><i class="ti ti-folder"></i> Категорії</div>
+      <div class="nav-item" onclick="showSection('products',this)"><i class="ti ti-tag"></i> Знижки</div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Магазин</div>
+      <div class="nav-item" onclick="showSection('orders',this)"><i class="ti ti-shopping-bag"></i> Замовлення <span class="nav-count">7</span></div>
+      <div class="nav-item" onclick="showSection('users',this)"><i class="ti ti-users"></i> Користувачі</div>
+      <div class="nav-item" onclick="showSection('stats',this)"><i class="ti ti-mail"></i> Розсилки</div>
+    </div>
+    <div class="nav-group">
+      <div class="nav-label">Система</div>
+      <div class="nav-item" onclick="showSection('stats',this)"><i class="ti ti-settings"></i> Налаштування</div>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- СТАТИСТИКА -->
+    <div id="sec-stats">
+      <div class="section-head">
+        <h2>Статистика</h2>
+        <div style="display:flex;gap:8px">
+          <select class="btn" style="border-radius:8px">
+            <option>Останні 30 днів</option>
+            <option>Цей місяць</option>
+            <option>Попередній місяць</option>
+          </select>
+          <button class="btn"><i class="ti ti-download"></i> Експорт</button>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric">
+          <div class="metric-label">Виручка</div>
+          <div class="metric-val">₴ 847 200</div>
+          <div class="metric-delta up"><i class="ti ti-trending-up" style="font-size:12px;vertical-align:-1px"></i> +18% до минулого місяця</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Замовлень</div>
+          <div class="metric-val">342</div>
+          <div class="metric-delta up"><i class="ti ti-trending-up" style="font-size:12px;vertical-align:-1px"></i> +9%</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Нових клієнтів</div>
+          <div class="metric-val">128</div>
+          <div class="metric-delta down"><i class="ti ti-trending-down" style="font-size:12px;vertical-align:-1px"></i> −4%</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Середній чек</div>
+          <div class="metric-val">₴ 2 476</div>
+          <div class="metric-delta up"><i class="ti ti-trending-up" style="font-size:12px;vertical-align:-1px"></i> +6%</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-head">
+          <span style="font-size:14px;font-weight:500">Виручка по дням</span>
+          <span style="font-size:12px;color:var(--text3)">Травень 2026</span>
+        </div>
+        <div class="chart-wrap"><canvas id="revenueChart"></canvas></div>
+      </div>
+      <div class="two-col">
+        <div class="card">
+          <div style="font-size:14px;font-weight:500;margin-bottom:12px">Топ категорий</div>
+          <table style="table-layout:auto">
+            <tr><th>Категорія</th><th>Продаж</th><th>%</th></tr>
+            <tr><td>Привода</td><td>142</td><td style="color:var(--success-text);font-weight:500">41%</td></tr>
+            <tr><td>Захист</td><td>87</td><td>25%</td></tr>
+            <tr><td>Апгрейд</td><td>74</td><td>22%</td></tr>
+            <tr><td>Тактика</td><td>39</td><td style="color:var(--text3)">12%</td></tr>
+          </table>
+        </div>
+        <div class="card">
+          <div style="font-size:14px;font-weight:500;margin-bottom:12px">Останні замовлення</div>
+          <table style="table-layout:auto">
+            <tr><th>#</th><th>Клієнт</th><th>Сума</th></tr>
+            <tr><td style="color:var(--text3)">#2041</td><td>А. Петров</td><td style="font-weight:500">₴ 18 490</td></tr>
+            <tr><td style="color:var(--text3)">#2040</td><td>С. Ким</td><td style="font-weight:500">₴ 4 300</td></tr>
+            <tr><td style="color:var(--text3)">#2039</td><td>М. Волков</td><td style="font-weight:500">₴ 24 900</td></tr>
+            <tr><td style="color:var(--text3)">#2038</td><td>Е. Лукина</td><td style="font-weight:500">₴ 6 200</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ТОВАРЫ -->
+    <div id="sec-products" style="display:none">
+      <div class="section-head">
+        <h2>Товари</h2>
+        <button class="btn btn-accent" onclick="openModal()"><i class="ti ti-plus"></i> Додати товари</button>
+      </div>
+      <div class="card">
+        <div class="search-row">
+          <input type="text" id="prodSearch" placeholder="Пошук по назві чи артикулу...">
+          <select id="catFilter">
+            <option value="">Всі категорії</option>
+            <option>Привода</option><option>Захист</option><option>Апгрейд</option><option>Тактика</option>
+          </select>
+          <select id="stockFilter">
+            <option value="">Залишок</option>
+            <option value="low">Закінчується</option>
+            <option value="out">Немає в наявності</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th style="width:55px">Арт.</th>
+              <th style="width:200px">Назва</th>
+              <th style="width:110px">Бренд</th>
+              <th style="width:90px">Категорія</th>
+              <th style="width:100px">Ціна</th>
+              <th style="width:70px">Залишок</th>
+              <th style="width:110px">Статус</th>
+              <th style="width:60px"></th>
+            </tr></thead>
+            <tbody id="prodBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ПОЛЬЗОВАТЕЛИ -->
+    <div id="sec-users" style="display:none">
+      <div class="section-head">
+        <h2>Користувачі</h2>
+        <button class="btn"><i class="ti ti-download"></i> Експорт</button>
+      </div>
+      <div class="card">
+        <div class="search-row">
+          <input type="text" id="userSearch" placeholder="Пошук по імені чи email...">
+          <select id="roleFilter">
+            <option value="">Всі ролі</option>
+            <option value="admin">Адміністратори</option>
+            <option value="user">Покупці</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th style="width:40px"></th>
+              <th style="width:160px">Им'я</th>
+              <th style="width:190px">Email</th>
+              <th style="width:90px">Роль</th>
+              <th style="width:80px">Замовлень</th>
+              <th style="width:100px">Реєстрація</th>
+              <th style="width:60px"></th>
+            </tr></thead>
+            <tbody id="userBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ЗАКАЗЫ -->
+    <div id="sec-orders" style="display:none">
+      <div class="section-head"><h2>Замовлення</h2></div>
+      <div class="card">
+        <div class="tab-bar">
+          <button class="tab on" onclick="filterOrders('all',this)">Всі <span style="color:var(--text3)">342</span></button>
+          <button class="tab" onclick="filterOrders('new',this)">Нові <span style="color:var(--danger-text)">7</span></button>
+          <button class="tab" onclick="filterOrders('ship',this)">Відправлені</button>
+          <button class="tab" onclick="filterOrders('done',this)">Виконані</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th style="width:65px">#</th>
+              <th style="width:150px">Клієнт</th>
+              <th style="width:100px">Дата</th>
+              <th style="width:110px">Сума</th>
+              <th style="width:110px">Статус</th>
+              <th style="width:60px"></th>
+            </tr></thead>
+            <tbody id="orderBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- МОДАЛКА: ДОБАВИТЬ ТОВАР -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <span>Новий товар</span>
+      <i class="ti ti-x" onclick="closeModal()" title="Закрити"></i>
+    </div>
+    <div class="form-group">
+      <label>Назва товару</label>
+      <input type="text" placeholder="Наприклад: AK-105 GBB">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Бренд</label>
+        <input type="text" placeholder="Tokyo Marui">
+      </div>
+      <div class="form-group">
+        <label>Категорія</label>
+        <select><option>Привода</option><option>Захист</option><option>Апгрейд</option><option>Тактика</option></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Ціна (₴)</label>
+        <input type="number" placeholder="0">
+      </div>
+      <div class="form-group">
+        <label>Залишок (шт)</label>
+        <input type="number" placeholder="0">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Опис</label>
+      <textarea placeholder="Короткий опис товару..."></textarea>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+      <button class="btn" onclick="closeModal()">Відміна</button>
+      <button class="btn btn-accent">Зберегти товар</button>
+    </div>
+  </div>
+</div>
+
+
+  <script src="./renderer.js"></script>
+  <script src="./js/admin.js"></script>
+  <script src="./js/script.js"></script>
+</body>
+</html>

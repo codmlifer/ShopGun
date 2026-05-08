@@ -1,0 +1,22 @@
+{
+  "name": "ShopGun",
+  "productName": "ShopGun",
+  "description": "ShopGun - онлайн магазин для страйкболу",
+  "keywords": [],
+  "main": "./main.js",
+  "version": "1.0.0",
+  "author": "Codmlifer",
+  "scripts": {
+    "start": "electron .",
+    "build-all": "electron-builder --ia32 --x64 -w && C: && dir/s",
+    "build-win32": "electron-builder --ia32 -w",
+    "build-win64": "electron-builder --x64 -w"
+  },
+  "dependencies": {
+    "@electron/remote": "2.0.9"
+  },
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "24.0.0-alpha.13"
+  }
+}
